@@ -14,8 +14,14 @@ projects.
 
 - **Was anything covered?** If not, nothing is saved.
 - **Is it solid black?** Blur and other colours can often be seen through or
-  reversed. A picture that used them is saved as `check-failed-….png`, never as
-  `redacted-….png`, and is not copied.
+  reversed.
+- **Is every mark a filled box?** An empty outline (Swappy's `f` key turns fill
+  off) or a line through the text is black too, but leaves the text readable.
+  Each mark must be at least 8 × 8 pixels of solid black, and nothing readable
+  may be enclosed by a mark.
+
+A picture that fails any check is saved as `check-failed-….png`, never as
+`redacted-….png`, and is not copied. A pop-up says why.
 
 ## What it cannot do
 
@@ -25,6 +31,13 @@ projects.
 - **The original is on the clipboard until you save.** GNOME copies every
   screenshot as you take it. If you close Swappy without saving, it stays there.
 - **Box edges can be one pixel soft.** Draw boxes slightly larger than the text.
+- **Very small boxes are refused.** A box under 8 pixels high counts as a line.
+  Draw it larger.
+- **An uncovered area completely surrounded by black boxes is refused**, because
+  it looks the same as an empty outline. Crop the picture instead.
+- **Copies can survive elsewhere.** Clipboard-history extensions and the
+  thumbnails in `~/.cache/thumbnails` can keep the original even after you
+  delete it.
 
 ## Requirements
 
@@ -36,6 +49,7 @@ sudo apt install swappy wl-clipboard python3-gi gir1.2-gdkpixbuf-2.0 libglib2.0-
 
 | Version | Tested on |
 |---|---|
+| 0.4.1 | The new checks, on generated test pictures. Not yet on a real desktop |
 | 0.4.0 | A real Debian GNOME desktop: icon, Print Screen key, capture and redaction |
 | 0.4.0 | A simulated desktop with Swappy 1.5.1, 1.7.1 and 1.8.0 |
 
@@ -47,9 +61,9 @@ Put the script in a folder where it can stay, because the icon and the key point
 to it. Every command only shows its plan until you add `--apply`.
 
 ```bash
-python3 redact-screenshot_v0.4.0.py install            # show the plan
-python3 redact-screenshot_v0.4.0.py install --apply    # add the icon to the dock
-python3 redact-screenshot_v0.4.0.py key --apply        # optional: use Print Screen
+python3 redact-screenshot_v0.4.1.py install            # show the plan
+python3 redact-screenshot_v0.4.1.py install --apply    # add the icon to the dock
+python3 redact-screenshot_v0.4.1.py key --apply        # optional: use Print Screen
 ```
 
 After `key --apply`:
@@ -63,15 +77,15 @@ After `key --apply`:
 ## Use without the icon or key
 
 ```bash
-python3 redact-screenshot_v0.4.0.py open --apply       # redact the newest screenshot
-python3 redact-screenshot_v0.4.0.py capture --apply    # take one, then redact it
+python3 redact-screenshot_v0.4.1.py open --apply       # redact the newest screenshot
+python3 redact-screenshot_v0.4.1.py capture --apply    # take one, then redact it
 ```
 
 ## Uninstall
 
 ```bash
-python3 redact-screenshot_v0.4.0.py unkey --apply      # put your old keys back
-python3 redact-screenshot_v0.4.0.py uninstall --apply  # remove the icon
+python3 redact-screenshot_v0.4.1.py unkey --apply      # put your old keys back
+python3 redact-screenshot_v0.4.1.py uninstall --apply  # remove the icon
 ```
 
 Then delete the script.
@@ -87,6 +101,9 @@ Then delete the script.
   messages still go to the notification list, and this tool's own warnings are
   still shown. If Do Not Disturb was already on, it stays on.
 - Working files go in the per-user runtime folder and are removed after each run.
+- Pop-ups appear only when something needs your attention: a failed check, a
+  picture that could not be copied, or an error that stopped the work. Routine
+  messages, such as "nothing was blacked out", only print in a terminal.
 
 It needs no administrator rights and makes no network connections. Swappy and
 your Swappy settings are not modified.
