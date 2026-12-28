@@ -35,6 +35,12 @@ A picture that fails any check is saved as `check-failed-….png`, never as
   Draw it larger.
 - **An uncovered area completely surrounded by black boxes is refused**, because
   it looks the same as an empty outline. Crop the picture instead.
+- **Some marks that leave text readable still pass.** Use filled boxes that cover
+  all of the private text, and look at the saved picture. The checks can miss:
+  - lines 8 pixels or thicker, and very short thin lines
+  - thick black brush strokes, or separate boxes, with text showing in the gaps
+  - a line across text on a pure black background
+  - a thick outline that runs off the picture's edge or is drawn on pure black
 - **Copies can survive elsewhere.** Clipboard-history extensions and the
   thumbnails in `~/.cache/thumbnails` can keep the original even after you
   delete it.
